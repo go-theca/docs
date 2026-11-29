@@ -7,9 +7,9 @@ weight: 40
 
 [go-theca/gui](https://github.com/go-theca/gui) is a portable desktop GUI for
 Theca containers, built with [go-widgets](https://github.com/go-widgets). Release:
-**v0.4.0** (v0.1.0 was the first). This page is written from the
-[README](https://github.com/go-theca/gui/blob/v0.4.0/README.md) and
-[CHANGELOG](https://github.com/go-theca/gui/blob/v0.4.0/CHANGELOG.md) at that tag;
+**v0.5.0** (v0.1.0 was the first). This page is written from the
+[README](https://github.com/go-theca/gui/blob/v0.5.0/README.md) and
+[CHANGELOG](https://github.com/go-theca/gui/blob/v0.5.0/CHANGELOG.md) at that tag;
 where it differs from the repository, the repository wins.
 
 ```sh
@@ -41,6 +41,21 @@ and share the exFAT filesystem inside it.
   closing the window: always before the container is committed and closed. The
   share's account password is never shown. A container with no exFAT inside is
   refused with a message.
+
+## Since v0.5.0 {#v050}
+
+- **Close when the screen locks or the computer sleeps** (a checkbox beside
+  *Share*, on by default, as `--close-on-lock` is for the command): a lock,
+  sleep or shutdown stops the share and closes the container through the normal
+  close path, and Home says why. A lock during an operation waits for it. If
+  nothing can tell when the screen locks, the share is refused and the message
+  names the checkbox; untick it to share anyway.
+- **Volume name**: the share is named after the container file (`work.theca`
+  is the volume `work`), made safe for an SMB share name.
+- **Password**: held as bytes, shown only on *Show password*, hidden again after
+  30 seconds, wiped when the share stops. Uses theca v0.36.0,
+  go-fileshare/localshare v0.1.1 and go-desktop/sessionwatch v0.1.0. Not done:
+  revealing through automount's `Reveal`, which localshare does not expose yet.
 
 ## Since v0.4.0 {#v040}
 
