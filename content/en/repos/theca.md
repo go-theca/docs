@@ -92,6 +92,20 @@ theca close vault     # unmounts, commits, closes
   which refuses any user but the owner (`SO_PEERCRED`, `LOCAL_PEERCRED`). A
   message is one JSON line of at most 4096 bytes, with no unknown field; no
   secret crosses it. The profile parser and the socket decoder are fuzzed.
+- **Several containers at once.** Each profile has its own background process, its
+  own socket, its own loopback port and its own random account, so any number of
+  profiles can be open together; `status` lists them all and `close NAME` closes
+  that one only. The share name is the same (`theca`) for every profile by default,
+  so the system names the volumes `/Volumes/theca`, `/Volumes/theca-1`,
+  `/Volumes/theca-2` (`status` says which is which; `--share NAME` names them
+  yourself). *Measured* (v0.33.1) on macOS 27 (Darwin 27.2.0, arm64): three 16 MiB
+  exFAT containers, three profiles, passwords from the keychain, no key, opened
+  concurrently. Three distinct mount points; each write read back from its own
+  container after a close and reopen; `status` lists three; `close` of one leaves
+  the other two mounted and readable; a second `open` of an open profile is
+  refused; `theca verify` is ok on each. Reproduce it with
+  `THECA_LIVE_MULTIMOUNT=<durable directory> go test ./cmd/theca -run
+  TestLiveSeveralContainersMountedAtOnce`. Linux and Windows: not measured.
 - **`session.Start`** (v0.23.0) is what `open` does to start that process, as a
   library call: `session.Start(ctx, exe, name, notice)` runs `exe _serve NAME` with
   no terminal (standard input is `/dev/null`), waits until the container is
