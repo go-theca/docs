@@ -54,6 +54,25 @@ c.Close()      // the caller closes the container, after Stop
   --fs exfat` uses it, and so can any front end that creates containers (the GUI's
   Create does). A volume too small is refused.
 
+## Since v0.35.0: a wrapper over localshare {#localshare}
+
+Since [v0.35.0](https://github.com/go-theca/theca/releases/tag/v0.35.0), `share` is a
+thin wrapper over
+[go-fileshare/localshare](https://github.com/go-fileshare/localshare) v0.1.1. The
+container stays in theca; `theca.Device(c)` lends it to localshare as a device
+(read, write, size, sync, and no `Close`, so `Stop` still never closes the
+container). The API above is unchanged, as are the `ErrNoFilesystem` and
+`CheckAddr` messages, so the GUI needs no change. The account is still random per
+share, network mode still requires signing and encryption, and the password is
+never shown or stored. One consequence to know: a client flush now reaches the
+container's `Sync`, so closing a file commits the container; the cost on many
+small files is not measured.
+
+Measured: `TestLiveRepeatedNetworkMounts` (real macOS mounts) passed 10 of 10. The
+live test of several containers mounted at once is not yet measured on this
+version, because the macOS Keychain refused access without a person at the
+machine.
+
 `theca serve` is a thin front over this package. Its behaviour is unchanged,
 except that the address error now reads `address X: only a loopback address is
 served` and a failed mount no longer prints the `serving` line first.

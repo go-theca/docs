@@ -14,10 +14,12 @@ them: see [Serving and mounting]({{< relref "serve.md" >}}).
 The same logic is a library package, `share`, since v0.3.0: see
 [Library: share]({{< relref "share.md" >}}).
 
-Release: **v0.34.0** (tag `v0.34.0` of
+Release: **v0.35.0** (tag `v0.35.0` of
 [go-theca/theca](https://github.com/go-theca/theca); install with
-`go install github.com/go-theca/theca/cmd/theca@v0.34.0`). What changed is in the
-[CHANGELOG at v0.34.0](https://github.com/go-theca/theca/blob/v0.34.0/CHANGELOG.md).
+`go install github.com/go-theca/theca/cmd/theca@v0.35.0`). What changed is in the
+[CHANGELOG at v0.35.0](https://github.com/go-theca/theca/blob/v0.35.0/CHANGELOG.md).
+v0.35.0 makes the `share` package a wrapper over go-fileshare/localshare (see
+[Library: share]({{< relref "share.md" >}}#localshare)).
 The format may still change before v1. This page was written from v0.10.3, the
 security changes of v0.24.0 and v0.25.0, the systemd credentials of v0.29.0 and
 the changes of v0.30.0 to v0.32.1 are added below; `serve --credentials-to`
