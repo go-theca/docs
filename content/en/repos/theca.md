@@ -14,12 +14,14 @@ them: see [Serving and mounting]({{< relref "serve.md" >}}).
 The same logic is a library package, `share`, since v0.3.0: see
 [Library: share]({{< relref "share.md" >}}).
 
-Release: **v0.35.0** (tag `v0.35.0` of
+Release: **v0.36.0** (tag `v0.36.0` of
 [go-theca/theca](https://github.com/go-theca/theca); install with
-`go install github.com/go-theca/theca/cmd/theca@v0.35.0`). What changed is in the
-[CHANGELOG at v0.35.0](https://github.com/go-theca/theca/blob/v0.35.0/CHANGELOG.md).
-v0.35.0 makes the `share` package a wrapper over go-fileshare/localshare (see
-[Library: share]({{< relref "share.md" >}}#localshare)).
+`go install github.com/go-theca/theca/cmd/theca@v0.36.0`). What changed is in the
+[CHANGELOG at v0.36.0](https://github.com/go-theca/theca/blob/v0.36.0/CHANGELOG.md).
+v0.36.0 replaces `internal/lockwatch` with
+[go-desktop/sessionwatch](https://github.com/go-desktop/sessionwatch) (see
+"Auto-close" below); v0.35.0 made the `share` package a wrapper over
+go-fileshare/localshare (see [Library: share]({{< relref "share.md" >}}#localshare)).
 The format may still change before v1. This page was written from v0.10.3, the
 security changes of v0.24.0 and v0.25.0, the systemd credentials of v0.29.0 and
 the changes of v0.30.0 to v0.32.1 are added below; `serve --credentials-to`
@@ -117,7 +119,12 @@ theca close vault     # unmounts, commits, closes
   `session.Info`. A cancelled `ctx` kills the process. `session.StartAttached` is
   the terminal form `theca open` uses. The [gui]({{< relref "gui.md" >}}) uses it
   for its profiles screen.
-- **Auto-close** (`close-on-lock`, default true). On Linux theca asks logind over
+- **Auto-close** (`close-on-lock`, default true). Since v0.36.0 all three systems go
+  through one library, [go-desktop/sessionwatch](https://github.com/go-desktop/sessionwatch)
+  (v0.1.0); theca keeps only the lock, sleep and shutdown events. The macOS backend
+  emits one such event and then closes, which is enough for the daemon, which stops
+  on the first. A watcher that cannot start still refuses the daemon unless
+  `--close-on-lock=false` is given. On Linux theca asks logind over
   D-Bus: `Session.Lock`, `LockedHint`, `PrepareForSleep`, `PrepareForShutdown`. On
   macOS (v0.22.0; since v0.32.0 through the
   [go-macos/sessionwatch](https://github.com/go-macos/sessionwatch) library, v0.1.0)
