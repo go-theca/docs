@@ -18,7 +18,7 @@ theca create vault.theca --size 4G --fs exfat      # a container holding an exFA
 theca serve vault.theca --mount                    # appears in the Finder; Ctrl-C unmounts and stops
 # serving smb://127.0.0.1:58738/theca; Ctrl-C to stop
 # mounted at /Volumes/theca
-theca serve vault.theca --credentials-out creds.json   # or: hand the account to another client
+theca serve vault.theca --credentials-to keychain:theca/serve   # or: hand the account to another client
 ```
 
 ## What each command does {#commands}
@@ -34,11 +34,28 @@ theca serve vault.theca --credentials-out creds.json   # or: hand the account to
   [go-fileshare/automount](https://github.com/go-fileshare/automount): the
   password goes to the operating system's mount service as a value. At stop it
   unmounts first, so the client flushes through the server, then commits and
-  closes the container. `--credentials-out` is no longer required when `--mount`
-  is given.
-- `--credentials-out` writes the URL, user and password to a file (mode `0600`,
-  created only if absent, removed at exit), for another client. One of
-  `--mount` and `--credentials-out` is required.
+  closes the container. A credentials flag is not required when `--mount` is
+  given.
+- `--credentials-to REF` (since [v0.34.0](https://github.com/go-theca/theca/releases/tag/v0.34.0))
+  stores the URL, user and password in the OS secret store, for another client,
+  as ONE entry holding the JSON `{"url":…,"user":…,"password":…}`, and deletes it
+  when `serve` stops (after the share has stopped). `REF` is
+  `keychain:SERVICE/ACCOUNT` or `secretservice:SERVICE/ACCOUNT`, written and
+  deleted with
+  [go-authn/secretsource](https://github.com/go-authn/secretsource) (`Store`,
+  `Delete`). `file:`, `keepassxc:` (a delete there only moves the entry to the
+  Recycle Bin, after a confirmation) and `systemd-creds:` are refused before
+  anything starts. An entry that already exists is refused and never deleted; a
+  `serve` that is killed (SIGKILL, power loss) cannot delete its entry, so the
+  next one reports it. Read it with
+  `security find-generic-password -s SERVICE -a ACCOUNT -w` (macOS) or
+  `secret-tool lookup service SERVICE account ACCOUNT` (Linux). One of `--mount`
+  and `--credentials-to` is required.
+- `--credentials-out FILE` is **deprecated since v0.34.0** (it writes the
+  password in plaintext: mode `0600`, created only if absent, removed at exit).
+  It still works, is hidden from the help, warns on standard error naming
+  `--credentials-to`, and cannot be given with it. Its removal is
+  [go-theca/theca#90](https://github.com/go-theca/theca/issues/90).
 - Writes are committed to the container every `--sync` (default 5 s) and when
   the server stops.
 
@@ -54,8 +71,9 @@ theca serve vault.theca --credentials-out creds.json   # or: hand the account to
     refused. This is go-filesystems/smb v0.15.0 `RequireSigning`, `EncryptData`
     and `RequireEncryption`. A warning goes to standard error. It does not make
     serving safe on a hostile network: anyone who can reach the address and has the
-    password can read and write the container's files, and the password is in
-    `--credentials-out`.
+    password can read and write the container's files, and the password is in the
+    `--credentials-to` entry (or was handed to the file manager by `--mount`); the
+    warning says which (since v0.34.0).
 - With `--network --mount` and an unspecified address (`0.0.0.0`, `::`), the local
   mount uses `127.0.0.1` on the same port; another machine uses this machine's
   address with that port.
@@ -63,7 +81,7 @@ theca serve vault.theca --credentials-out creds.json   # or: hand the account to
   loopback.
 - **One random account per share**, never printed or passed as an argument. Since
   v0.10.2 the account **name** is random too: `theca-` and 8 random base32
-  characters (`Share.User()`, `share.UserPrefix`), written in `--credentials-out`.
+  characters (`Share.User()`, `share.UserPrefix`), written in the credentials entry (`--credentials-to`).
   Before, every share used the name `theca`, and on macOS a second mount in the
   same session failed ("authentication error (errno 80)"), because macOS replays a
   stale credential for a fixed account name on 127.0.0.1. A fixed name failed 12
