@@ -27,7 +27,7 @@ v0.32.0 and gui tag v0.4.0.
 | --- | --- | --- |
 | [theca]({{< relref "repos/theca.md" >}}) | v0.32.0 | what Theca is, its factors, the command line, `slots` (list, remove), bounded caches, security notes, measured performance |
 | [serving and mounting]({{< relref "repos/serve.md" >}}) | v0.2.0 | `create --fs exfat`, `serve`, `serve --mount`, `serve --network`: the files inside, over SMB on loopback or, signed and encrypted, beyond |
-| [share (library)]({{< relref "repos/share.md" >}}) | v0.5.0 | the `share` package: `Start`, `Stop`, `URL`, `MountPath`, `Done`, `Err`, `Format`, `Network` |
+| [share (library)]({{< relref "repos/share.md" >}}) | v0.5.0 | the `share` package: `Start`, `Stop`, `URL`, `MountPath`, `Reveal`, `RevealPassword`, `Done`, `Err`, `Format`, `Network` |
 | [gui]({{< relref "repos/gui.md" >}}) | v0.4.0 | the desktop window: Share / Stop sharing, network sharing, the Keyslots screen, FIDO2 key states |
 
 Links: the [organisation](https://github.com/go-theca) on GitHub, and the

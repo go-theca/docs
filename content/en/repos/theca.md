@@ -14,10 +14,12 @@ them: see [Serving and mounting]({{< relref "serve.md" >}}).
 The same logic is a library package, `share`, since v0.3.0: see
 [Library: share]({{< relref "share.md" >}}).
 
-Release: **v0.36.0** (tag `v0.36.0` of
+Release: **v0.37.0** (tag `v0.37.0` of
 [go-theca/theca](https://github.com/go-theca/theca); install with
-`go install github.com/go-theca/theca/cmd/theca@v0.36.0`). What changed is in the
-[CHANGELOG at v0.36.0](https://github.com/go-theca/theca/blob/v0.36.0/CHANGELOG.md).
+`go install github.com/go-theca/theca/cmd/theca@v0.37.0`). What changed is in the
+[CHANGELOG at v0.37.0](https://github.com/go-theca/theca/blob/v0.37.0/CHANGELOG.md).
+v0.37.0 gives `share.Share` `Reveal` and `RevealPassword` and deprecates
+`Share.Password` (see [Library: share]({{< relref "share.md" >}}#reveal));
 v0.36.0 replaces `internal/lockwatch` with
 [go-desktop/sessionwatch](https://github.com/go-desktop/sessionwatch) (see
 "Auto-close" below); v0.35.0 made the `share` package a wrapper over
