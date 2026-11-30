@@ -33,9 +33,9 @@ c.Close()      // the caller closes the container, after Stop
 
 - `share.Start(ctx, c, Options{Addr, Name, Sync, Mount})` serves the exFAT inside
   an unlocked container over SMB on loopback and optionally mounts it.
-- `URL`, `User`, `Password` and `MountPath` describe the share. `Password` exists
+- `URL`, `User` and `MountPath` describe the share. `Password` (a `string`) exists
   to hand the account to another client; it is a secret, never to be shown or
-  logged.
+  logged, and it is **deprecated since v0.37.0**: see [below](#reveal).
 - `Done` and `Err`: a failed commit or server ends the share, and `Err` says why.
 - `Stop` is idempotent: it unmounts, closes the server and closes the filesystem.
   It never closes the container; the caller does, after `Stop`.
@@ -53,6 +53,27 @@ c.Close()      // the caller closes the container, after Stop
   filesystem onto the container's volume, through the container. `theca create
   --fs exfat` uses it, and so can any front end that creates containers (the GUI's
   Create does). A volume too small is refused.
+
+## Since v0.37.0: Reveal and RevealPassword {#reveal}
+
+[v0.37.0](https://github.com/go-theca/theca/releases/tag/v0.37.0) adds two methods,
+over go-fileshare/localshare v0.2.0 and go-fileshare/automount v0.2.0:
+
+```go
+if err := s.Reveal(); errors.Is(err, share.ErrNotMounted) { /* not mounted, or stopped */ }
+s.RevealPassword(func(pw []byte) { show(string(pw)) }) // pw is wiped when the callback returns
+```
+
+- `Reveal()` opens the mounted share in the file manager (Finder, Files, Explorer).
+  It returns `share.ErrNotMounted` when `Options.Mount` was false or after `Stop`.
+- `RevealPassword(fn)` calls `fn` with a copy of the password, wiped when `fn`
+  returns, so a front end can show it without keeping a Go string (a string cannot be
+  wiped). `fn` is not called after `Stop`, and `Stop` waits for a running `fn`; do not
+  call `Stop` from `fn`.
+- `Password() string` is **deprecated** and kept for this minor version; it holds a
+  string for the life of the share. `theca serve --credentials-to` reads the password
+  through `RevealPassword`. Not changed: the `--credentials-out` file still holds the
+  password as a string, as its format requires.
 
 ## Since v0.35.0: a wrapper over localshare {#localshare}
 
