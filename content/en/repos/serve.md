@@ -54,8 +54,10 @@ theca serve vault.theca --credentials-to keychain:theca/serve   # or: hand the a
 - `--credentials-out FILE` is **deprecated since v0.34.0** (it writes the
   password in plaintext: mode `0600`, created only if absent, removed at exit).
   It still works, is hidden from the help, warns on standard error naming
-  `--credentials-to`, and cannot be given with it. Its removal is
-  [go-theca/theca#90](https://github.com/go-theca/theca/issues/90).
+  `--credentials-to`, and cannot be given with it. It stays in v0.38.0: its removal
+  ([go-theca/theca#90](https://github.com/go-theca/theca/issues/90)) waits for a
+  Windows backend, since secretsource v0.12.1 has none and `--credentials-to`
+  cannot work there yet.
 - Writes are committed to the container every `--sync` (default 5 s) and when
   the server stops.
 
