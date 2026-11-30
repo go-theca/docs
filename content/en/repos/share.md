@@ -33,9 +33,10 @@ c.Close()      // the caller closes the container, after Stop
 
 - `share.Start(ctx, c, Options{Addr, Name, Sync, Mount})` serves the exFAT inside
   an unlocked container over SMB on loopback and optionally mounts it.
-- `URL`, `User` and `MountPath` describe the share. `Password` (a `string`) exists
-  to hand the account to another client; it is a secret, never to be shown or
-  logged, and it is **deprecated since v0.37.0**: see [below](#reveal).
+- `URL`, `User` and `MountPath` describe the share. The password is a secret,
+  never to be shown or logged: `RevealPassword` lends it as wiped bytes (see
+  [below](#reveal)). **Breaking in v0.38.0 (below v1):** `Password() string`, deprecated
+  since v0.37.0, is removed.
 - `Done` and `Err`: a failed commit or server ends the share, and `Err` says why.
 - `Stop` is idempotent: it unmounts, closes the server and closes the filesystem.
   It never closes the container; the caller does, after `Stop`.
@@ -70,10 +71,10 @@ s.RevealPassword(func(pw []byte) { show(string(pw)) }) // pw is wiped when the c
   returns, so a front end can show it without keeping a Go string (a string cannot be
   wiped). `fn` is not called after `Stop`, and `Stop` waits for a running `fn`; do not
   call `Stop` from `fn`.
-- `Password() string` is **deprecated** and kept for this minor version; it holds a
-  string for the life of the share. `theca serve --credentials-to` reads the password
-  through `RevealPassword`. Not changed: the `--credentials-out` file still holds the
-  password as a string, as its format requires.
+- `Password() string` was deprecated here and **removed in v0.38.0**: the share no
+  longer keeps a string copy of its password. `theca serve --credentials-to` reads the
+  password through `RevealPassword`. Not changed: the `--credentials-out` file still
+  holds the password as a string, as its format requires.
 
 ## Since v0.35.0: a wrapper over localshare {#localshare}
 
