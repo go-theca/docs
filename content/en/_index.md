@@ -19,7 +19,7 @@ container over SMB on loopback and mount them in the file manager; since v0.3.0
 that is a library package, `share`, and the [go-theca/gui](https://github.com/go-theca/gui)
 desktop window (v0.4.0) uses it. A container opens with a password, a recovery
 code, or a FIDO2 key paired with one of them. This site describes theca tag
-v0.32.0 and gui tag v0.4.0.
+v0.32.0 and gui tag v0.6.0.
 
 ## The repositories {#repositories}
 
@@ -28,7 +28,7 @@ v0.32.0 and gui tag v0.4.0.
 | [theca]({{< relref "repos/theca.md" >}}) | v0.32.0 | what Theca is, its factors, the command line, `slots` (list, remove), bounded caches, security notes, measured performance |
 | [serving and mounting]({{< relref "repos/serve.md" >}}) | v0.2.0 | `create --fs exfat`, `serve`, `serve --mount`, `serve --network`: the files inside, over SMB on loopback or, signed and encrypted, beyond |
 | [share (library)]({{< relref "repos/share.md" >}}) | v0.5.0 | the `share` package: `Start`, `Stop`, `URL`, `MountPath`, `Reveal`, `RevealPassword`, `Done`, `Err`, `Format`, `Network` |
-| [gui]({{< relref "repos/gui.md" >}}) | v0.4.0 | the desktop window: Share / Stop sharing, network sharing, the Keyslots screen, FIDO2 key states |
+| [gui]({{< relref "repos/gui.md" >}}) | v0.6.0 | the desktop window: Share / Stop sharing, Open in file manager through the share's own Reveal, network sharing, the Keyslots screen, FIDO2 key states |
 
 Links: the [organisation](https://github.com/go-theca) on GitHub, and the
 [landing page](https://go-theca.github.io/).

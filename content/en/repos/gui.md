@@ -7,9 +7,9 @@ weight: 40
 
 [go-theca/gui](https://github.com/go-theca/gui) is a portable desktop GUI for
 Theca containers, built with [go-widgets](https://github.com/go-widgets). Release:
-**v0.5.0** (v0.1.0 was the first). This page is written from the
-[README](https://github.com/go-theca/gui/blob/v0.5.0/README.md) and
-[CHANGELOG](https://github.com/go-theca/gui/blob/v0.5.0/CHANGELOG.md) at that tag;
+**v0.6.0** (v0.1.0 was the first). This page is written from the
+[README](https://github.com/go-theca/gui/blob/v0.6.0/README.md) and
+[CHANGELOG](https://github.com/go-theca/gui/blob/v0.6.0/CHANGELOG.md) at that tag;
 where it differs from the repository, the repository wins.
 
 ```sh
@@ -42,6 +42,19 @@ and share the exFAT filesystem inside it.
   share's account password is never shown. A container with no exFAT inside is
   refused with a message.
 
+## Since v0.6.0 {#v060}
+
+- **Open in file manager** is the mounted share's own `Reveal()`
+  (go-fileshare/automount through localshare v0.2.0, reached by theca v0.37.0);
+  the GUI no longer runs `open`, `explorer` or `xdg-open` itself. A share that is
+  not mounted, or has stopped, reports `ErrNotMounted`.
+- **Password**: the GUI no longer keeps its own copy. localshare holds the only
+  one, lends *Show password* a copy that is wiped when the callback returns
+  (`RevealPassword`), and wipes its own at stop. The 30-second hide and the wipe
+  at stop and at lock are unchanged. The only string left is the widget's text
+  while the password is on screen, which Go cannot wipe. Uses theca v0.37.0 and
+  go-fileshare/localshare v0.2.0.
+
 ## Since v0.5.0 {#v050}
 
 - **Close when the screen locks or the computer sleeps** (a checkbox beside
@@ -53,9 +66,9 @@ and share the exFAT filesystem inside it.
 - **Volume name**: the share is named after the container file (`work.theca`
   is the volume `work`), made safe for an SMB share name.
 - **Password**: held as bytes, shown only on *Show password*, hidden again after
-  30 seconds, wiped when the share stops. Uses theca v0.36.0,
-  go-fileshare/localshare v0.1.1 and go-desktop/sessionwatch v0.1.0. Not done:
-  revealing through automount's `Reveal`, which localshare does not expose yet.
+  30 seconds, wiped when the share stops. Used theca v0.36.0,
+  go-fileshare/localshare v0.1.1 and go-desktop/sessionwatch v0.1.0; revealing
+  through automount's `Reveal` came in v0.6.0.
 
 ## Since v0.4.0 {#v040}
 
