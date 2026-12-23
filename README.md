@@ -2,7 +2,7 @@
 
 Documentation of [go-theca](https://github.com/go-theca), built with Hugo
 and the [tannevaled/hextra](https://github.com/tannevaled/hextra) fork (a submodule
-pinned at the release tag `v0.24.1`).
+pinned at the release tag `v0.26.0`).
 
 Published at <https://go-theca.github.io/docs/>: an overview and one page per
 repository of the organisation, each written from the repository's README (the tag
